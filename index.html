@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#0f1115" />
+    <title>Veterans Crisis Identity Check (Demo)</title>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Veterans Crisis Identity Check</h1>
+        <p class="subtitle">Demo only · on-device biometric processing</p>
+      </header>
+
+      <section class="video-card">
+        <video id="cameraPreview" autoplay muted playsinline></video>
+        <div class="video-actions">
+          <button id="startCameraBtn" class="primary">Start Camera</button>
+          <button id="stopCameraBtn" class="ghost">Stop Camera</button>
+        </div>
+      </section>
+
+      <nav class="tabs">
+        <button data-tab="check" class="active">Check</button>
+        <button data-tab="enroll">Enroll</button>
+        <button data-tab="gallery">Gallery</button>
+        <button data-tab="settings">Settings</button>
+      </nav>
+
+      <section id="tab-check" class="tab active">
+        <h2>Verify Person</h2>
+        <p>Capture 2 seconds or upload images.</p>
+        <div class="row">
+          <button id="startCheckBtn" class="primary">Start 2s Check</button>
+          <label class="file-label">Upload fallback<input id="checkFileInput" type="file" accept="video/*,image/*" capture="user" multiple /></label>
+        </div>
+        <div id="resultBanner" class="result hidden"></div>
+        <p id="resultMeta" class="meta"></p>
+      </section>
+
+      <section id="tab-enroll" class="tab">
+        <h2>Add Known Person</h2>
+        <label>Name<input id="enrollName" type="text" maxlength="64" placeholder="Required" /></label>
+        <label>Optional ID note<input id="enrollNote" type="text" maxlength="128" placeholder="Badge, unit, context" /></label>
+        <div class="row">
+          <button id="startEnrollBtn" class="primary">Start 4s Enrollment</button>
+          <label class="file-label">Upload fallback<input id="enrollFileInput" type="file" accept="video/*,image/*" capture="user" multiple /></label>
+        </div>
+        <p id="enrollStatus" class="meta"></p>
+      </section>
+
+      <section id="tab-gallery" class="tab">
+        <h2>Enrolled People</h2>
+        <div class="row">
+          <button id="exportBtn" class="ghost">Export JSON</button>
+          <label class="file-label">Import JSON<input id="importInput" type="file" accept="application/json" /></label>
+        </div>
+        <ul id="galleryList" class="list"></ul>
+      </section>
+
+      <section id="tab-settings" class="tab">
+        <h2>Settings</h2>
+        <label>Match threshold: <span id="thresholdValue"></span>
+          <input id="thresholdInput" type="range" min="0.4" max="0.6" step="0.01" />
+        </label>
+        <label>Min face size (px): <span id="minFaceValue"></span>
+          <input id="minFaceInput" type="range" min="100" max="220" step="5" />
+        </label>
+        <label>Blur threshold: <span id="blurValue"></span>
+          <input id="blurInput" type="range" min="40" max="240" step="5" />
+        </label>
+        <label>Consensus frames: <span id="consensusValue"></span>
+          <input id="consensusInput" type="range" min="1" max="3" step="1" />
+        </label>
+      </section>
+    </main>
+
+    <div id="processingOverlay" class="overlay hidden" aria-live="polite">
+      <div class="spinner"></div>
+      <p id="processingText">Processing…</p>
+      <p id="processingElapsed">0.0s</p>
+    </div>
+
+    <dialog id="disclaimerDialog">
+      <h2>Demo disclaimer</h2>
+      <p>This is a demo with limited biometric accuracy. Data stays on this device only. For any non-green result, perform manual ID verification.</p>
+      <button id="dismissDisclaimer" class="primary">I understand</button>
+    </dialog>
+  </body>
+</html>
