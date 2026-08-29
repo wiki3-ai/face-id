@@ -69,7 +69,7 @@ function bindUI() {
   ['threshold', 'minFaceSize', 'blurThreshold', 'consensusFrames'].forEach((key) => {
     const input = mapSettingToInput(key);
     input.addEventListener('input', () => {
-      settings[key] = key === 'consensusFrames' || key === 'minFaceSize' || key === 'blurThreshold' ? Number(input.value) : Number(input.value);
+      settings[key] = Number(input.value);
       persistSettings();
       applySettingsToUI();
     });
@@ -453,9 +453,8 @@ async function processFrames(canvases) {
 
     const yaw = yawFromLandmarks(detection.landmarks.positions);
     if (yaw > 25) continue;
-
     outputs.push({ descriptor: detection.descriptor, sharpness, yaw });
-    faceapi.tf.dispose(detection.tensor);
+    outputs.push({ descriptor: detection.descriptor, sharpness, yaw });
   }
 
   return outputs;
